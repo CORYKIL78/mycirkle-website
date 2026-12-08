@@ -1,17 +1,10 @@
-# Security Configuration
-
+node_modules/
+.wrangler/
 .env
+.dev.vars
 *.key
 *.pem
+*.log
 secrets.json
 credentials.json
-
-# Security - Never commit these
-configure-webhooks.sh
-secure-webhooks.py
-*.log
-deploy-log.txt
-cloudflare/worker-extracted*.js
-cloudflare/worker-new.js
-cloudflare/worker-secure.js
-cloudflare/worker-maintenance-backup.js
+.DS_Store

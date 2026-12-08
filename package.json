@@ -1,15 +1,24 @@
 {
-  "name": "mycirkle-bot",
-  "version": "1.0.0",
-  "description": "MyCirkle Discord bot - maintains online presence",
-  "main": "bot.js",
+  "name": "mycirkle",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "MyCirkle V2: the loyalty programme for Cirkle Development Group.",
   "scripts": {
-    "start": "node bot.js"
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "test": "node --test tests/*.test.js",
+    "site": "python3 -m http.server 8080",
+    "register": "node bot/register-commands.js",
+    "bot": "node bot/src/index.js"
   },
   "dependencies": {
-    "ws": "^8.14.2"
+    "ws": "^8.23.1"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
   },
   "engines": {
-    "node": ">=16.0.0"
+    "node": ">=20"
   }
 }

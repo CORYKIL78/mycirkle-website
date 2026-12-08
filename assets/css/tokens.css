@@ -1,0 +1,85 @@
+/* MyCirkle V2 design tokens. Violet and amber, light by default, dark by preference. */
+:root {
+  --ink: #14122b;
+  --muted: #625f80;
+  --faint: #8e8bab;
+  --line: #e6e3f4;
+  --bg: #f7f6fc;
+  --card: #ffffff;
+  --field: #ffffff;
+  --soft: #f0eefb;
+
+  --acc: #6a56f5;
+  --acc-2: #9a8bff;
+  --acc-deep: #4a37d6;
+  --acc-ink: #ffffff;
+  --gold: #ffb547;
+  --gold-ink: #7a4a00;
+  --ok: #12a37f;
+  --ok-bg: #e5f7f1;
+  --warn: #b45309;
+  --warn-bg: #fdf3e6;
+  --danger: #d63e55;
+  --danger-bg: #fdecef;
+
+  --tier-bronze: #c98a5a;
+  --tier-silver: #a9b0c6;
+  --tier-gold: #f2b93b;
+  --tier-platinum: #66cfdc;
+  --tier-diamond: #9a8bff;
+
+  --radius: 16px;
+  --radius-sm: 11px;
+  --radius-lg: 26px;
+  --shadow: 0 22px 60px -32px rgba(36, 24, 110, 0.38);
+  --shadow-sm: 0 6px 18px -10px rgba(36, 24, 110, 0.28);
+  --font: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  --ease: cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ink: #f0eeff;
+    --muted: #a9a5cc;
+    --faint: #75719b;
+    --line: #2a2650;
+    --bg: #0e0c1f;
+    --card: #17142e;
+    --field: #110f26;
+    --soft: #1d1a3a;
+    --acc: #8272ff;
+    --acc-2: #a99dff;
+    --acc-deep: #6a56f5;
+    --ok: #34d4a8;
+    --ok-bg: #0f2a24;
+    --warn: #eab86a;
+    --warn-bg: #2a2011;
+    --danger: #f27a8c;
+    --danger-bg: #2c1420;
+    --shadow: 0 22px 60px -32px rgba(0, 0, 0, 0.7);
+    --shadow-sm: 0 6px 18px -10px rgba(0, 0, 0, 0.6);
+  }
+}
+
+:root[data-theme="dark"] {
+  --ink: #f0eeff;
+  --muted: #a9a5cc;
+  --faint: #75719b;
+  --line: #2a2650;
+  --bg: #0e0c1f;
+  --card: #17142e;
+  --field: #110f26;
+  --soft: #1d1a3a;
+  --acc: #8272ff;
+  --acc-2: #a99dff;
+  --acc-deep: #6a56f5;
+  --ok: #34d4a8;
+  --ok-bg: #0f2a24;
+  --warn: #eab86a;
+  --warn-bg: #2a2011;
+  --danger: #f27a8c;
+  --danger-bg: #2c1420;
+  --shadow: 0 22px 60px -32px rgba(0, 0, 0, 0.7);
+  --shadow-sm: 0 6px 18px -10px rgba(0, 0, 0, 0.6);
+}

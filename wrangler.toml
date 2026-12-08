@@ -1,31 +1,29 @@
 name = "mycirkle-auth"
-main = "cloudflare/worker.js"
+main = "worker/src/index.js"
 compatibility_date = "2025-10-25"
 
-# KV Namespaces
-kv_namespaces = [
-  { binding = "USERS_KV", id = "cb320b48606345bbbfac29139e5db68f" },
-  { binding = "BOT_CONFIG_KV", id = "dfc4081295604f00a43a3d1eaa4aee7c" }
-]
+[vars]
+SITE_URL = "https://my.cirkledevelopment.co.uk"
+CIRKLEID_URL = "https://id.teamcirkle.co.uk"
+CIRKLEID_CLIENT_ID = "mycirkle"
+# Comma separated CirkleIDs (CID-XXXXXX) that always count as MyCirkle owners and managers.
+OWNER_CIDS = ""
+# Discord role that counts as MyCirkle staff in slash commands (Administrators always count).
+MANAGER_ROLE_ID = "1436825229090623623"
 
-# Environment variables (add these via Cloudflare Dashboard or wrangler secret)
-# Run these commands to set secrets:
-# wrangler secret put DISCORD_CLIENT_ID
-# wrangler secret put DISCORD_CLIENT_SECRET
-# wrangler secret put DISCORD_BOT_TOKEN
-# wrangler secret put GOOGLE_SHEETS_API_KEY
-# wrangler secret put SPREADSHEET_ID
-# wrangler secret put DISCORD_GUILD_ID
-# wrangler secret put ADMIN_PASSWORD
+[[kv_namespaces]]
+binding = "USERS_KV"
+id = "cb320b48606345bbbfac29139e5db68f"
 
-# 🛡️ SENTINEL Security - Webhook Configuration
-# SECURITY: DO NOT PUT WEBHOOKS IN THIS FILE - IT'S PUBLICLY VISIBLE ON GITHUB!
-# Use wrangler secrets instead (encrypted and never exposed):
-#
-# wrangler secret put ACCOUNT_WEBHOOK
-# wrangler secret put REDEMPTION_WEBHOOK
-# wrangler secret put POINTS_WEBHOOK
-# wrangler secret put LOGS_WEBHOOK
-# wrangler secret put DELETION_WEBHOOK
-#
-# Secrets are encrypted at rest and never visible in source code or logs.
+[[kv_namespaces]]
+binding = "BOT_CONFIG_KV"
+id = "dfc4081295604f00a43a3d1eaa4aee7c"
+
+# Secrets (never put these in this file, set them with `wrangler secret put NAME`):
+#   SESSION_SECRET        long random string used to sign sign-in tokens
+#   BOT_API_KEY           long random string shared with the gateway bot
+#   DISCORD_PUBLIC_KEY    Discord application public key (verifies slash command requests)
+#   DISCORD_BOT_TOKEN     lets the Worker send DMs
+#   LOGS_WEBHOOK          Discord webhook for staff logs (optional)
+#   REDEMPTION_WEBHOOK    Discord webhook for reward claims (optional, falls back to LOGS_WEBHOOK)
+#   PARTNER_KEYS          optional JSON such as {"cloud":"a-long-random-key"} for other Cirkle apps
