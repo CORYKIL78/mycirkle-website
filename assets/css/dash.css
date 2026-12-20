@@ -142,3 +142,36 @@
 .lcard, .lcard[data-tier] { box-shadow: none; background: var(--panel); }
 .avatar { color: var(--acc-ink); }
 .me-chip .avatar, .board-row .avatar, .item .avatar { color: var(--acc-ink); }
+
+/* Reward unboxing */
+.ub { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: 20px; background: rgba(8, 12, 20, .82); backdrop-filter: blur(6px); animation: ubin .25s ease; }
+@keyframes ubin { from { opacity: 0; } }
+.ub-panel { width: min(380px, 100%); background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 26px 22px; text-align: center; display: grid; gap: 14px; justify-items: center; color: var(--ink); }
+.ub-eyebrow { font-family: var(--font-head); font-weight: 800; font-size: 20px; margin: 0; letter-spacing: -.02em; }
+.ub-win { color: var(--acc); }
+.ub-note { margin: 0; font-size: 14px; }
+.ub-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.ub-rcard { width: 170px; padding: 16px 12px; border-radius: var(--radius); background: var(--panel); color: #f2f5fa; display: grid; gap: 4px; justify-items: center; border: 1px solid rgba(138, 171, 245, .35); }
+.ub-rcard small { color: #a3adbd; }
+.ub-rcard b { font-family: var(--font-head); }
+.ub-ric { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; background: rgba(59, 111, 224, .25); color: #8aabf5; }
+.ub-small { transform: scale(.85); margin: -6px 0; }
+.ub-stage { position: relative; width: min(340px, 100%); height: 420px; display: grid; place-items: center; }
+.ub-gift { position: relative; width: 170px; height: 170px; }
+.ub-gift .ub-rcard { position: absolute; left: 0; top: 24px; z-index: 1; opacity: 0; box-shadow: 0 0 40px rgba(138, 171, 245, .7); }
+.ub-glow { position: absolute; inset: -70px; border-radius: 50%; background: radial-gradient(circle, rgba(138, 171, 245, .55), transparent 65%); opacity: 0; z-index: 0; }
+.ub-body { position: absolute; left: 10px; right: 10px; bottom: 0; height: 112px; background: var(--acc); border-radius: 10px; z-index: 2; box-shadow: inset 0 -10px 0 rgba(0, 0, 0, .12); }
+.ub-lid { position: absolute; left: 0; right: 0; top: 24px; height: 50px; background: var(--acc-deep); border-radius: 10px; z-index: 3; transform-origin: 20% 100%; }
+.ub-rib { position: absolute; left: 50%; top: 0; bottom: 0; width: 24px; margin-left: -12px; background: var(--gold); }
+.ub-bow { position: absolute; top: -26px; width: 36px; height: 36px; border: 8px solid var(--gold); border-radius: 50% 50% 50% 0; }
+.ub-bow.l { left: calc(50% - 40px); transform: rotate(-20deg); }
+.ub-bow.r { left: calc(50% + 4px); transform: scaleX(-1) rotate(-20deg); }
+.ub-hint { position: absolute; bottom: 8px; left: 0; right: 0; margin: 0; color: #f2f5fa; font-weight: 600; opacity: 0; transition: opacity .4s; }
+.ub-hint.on { opacity: 1; animation: ubpulse 1.6s ease-in-out infinite; }
+@keyframes ubpulse { 50% { opacity: .45; } }
+.ub-skip { position: absolute; top: 0; right: 0; color: #a3adbd; }
+.ub-scratch { position: relative; width: 100%; height: 92px; border-radius: var(--radius); overflow: hidden; background: var(--soft); border: 1px dashed var(--line); display: grid; place-items: center; }
+.ub-code { font-family: var(--font-head); font-weight: 800; font-size: 24px; letter-spacing: .06em; user-select: all; }
+.ub-scratch canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: crosshair; }
+@media (prefers-reduced-motion: reduce) { .ub, .ub-hint.on { animation: none; } }
+.ub-rcard { text-align: center; }
