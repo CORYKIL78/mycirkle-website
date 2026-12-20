@@ -113,7 +113,8 @@ export function cardCode(number) {
   return `<svg viewBox="0 0 ${Math.ceil(x)} 30" preserveAspectRatio="none" class="cardcode" aria-hidden="true" fill="currentColor">${rects}</svg>`;
 }
 
+/** The Cirkle Development monogram, drawn from the shared logo file so it takes the colour of its surroundings. */
 export const logoMark = (size = 30, dark = false) =>
-  `<svg width="${size}" height="${size}" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M36.99 16.5A15 15 0 1 1 21.4 9.23" stroke="${dark ? "#b8adff" : "url(#mcg)"}" stroke-width="5.5" stroke-linecap="round"/><circle cx="30.4" cy="10.4" r="3.9" fill="#FFB547"/><defs><linearGradient id="mcg" x1="8" y1="40" x2="40" y2="8" gradientUnits="userSpaceOnUse"><stop stop-color="#5B47F0"/><stop offset="1" stop-color="#9A8BFF"/></linearGradient></defs></svg>`;
+  `<span class="cdmark" aria-hidden="true" style="--s:${size}px;${dark ? "color:#fff" : ""}"></span>`;
 
 export const wordmark = (dark = false) => `<span class="wordmark">${logoMark(30, dark)}<span><i>My</i>Cirkle</span></span>`;

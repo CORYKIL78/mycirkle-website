@@ -1,3 +1,4 @@
+import { scheduledReindex } from "./loyalty/members.js";
 // MyCirkle V2 backend: one Cloudflare Worker, two KV namespaces, no paid services.
 import { HttpError, json, corsHeaders, rateLimit } from "./lib/http.js";
 import { authenticate } from "./routes/session.js";
@@ -28,6 +29,7 @@ const ROUTES = [
 
   ["GET", /^\/api\/manager\/overview$/, "manager", (c) => manager.overview(c)],
   ["GET", /^\/api\/manager\/members$/, "manager", (c) => manager.members(c, c.url)],
+  ["GET", /^\/api\/manager\/export$/, "manager", (c) => manager.exportMembers(c)],
   ["POST", /^\/api\/manager\/reindex$/, "manager", (c) => manager.reindex(c, c.url)],
   ["GET", new RegExp(`^/api/manager/member/${ID}$`), "manager", (c, m) => manager.member(c, m[1])],
   ["POST", new RegExp(`^/api/manager/member/${ID}/points$`), "manager", (c, m) => manager.adjustPoints(c, m[1])],
@@ -84,5 +86,8 @@ export default {
       if (status >= 500) console.error("unhandled", url.pathname, e);
       return json({ error: status >= 500 ? "Something went wrong on our side. Please try again." : e.message, ...(e.extra || {}) }, status, cors);
     }
+  },
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(scheduledReindex(env).catch((e) => console.error("scheduled reindex", e)));
   }
 };

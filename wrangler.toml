@@ -11,6 +11,10 @@ OWNER_CIDS = ""
 # Discord role that counts as MyCirkle staff in slash commands (Administrators always count).
 MANAGER_ROLE_ID = "1436825229090623623"
 
+# Keeps the member list and public statistics complete without anyone pressing a button.
+[triggers]
+crons = ["*/10 * * * *"]
+
 [[kv_namespaces]]
 binding = "USERS_KV"
 id = "cb320b48606345bbbfac29139e5db68f"

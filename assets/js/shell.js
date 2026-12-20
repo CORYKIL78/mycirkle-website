@@ -28,7 +28,7 @@ export function mountAuthShell(root, { variant = "member", title, text, points =
           <span><a href="mailto:${SUPPORT_EMAIL}">${SUPPORT_EMAIL}</a> · © ${new Date().getFullYear()} Cirkle Development Group</span>
         </footer>
       </div>
-      <div class="auth-loader" aria-live="polite">${logoMark(84, manager).replace("<svg", '<svg class="ring"')}<p id="loaderText">Signing you in</p></div>
+      <div class="auth-loader" aria-live="polite">${logoMark(84, manager).replace('class="cdmark"', 'class="cdmark ring"')}<p id="loaderText">Signing you in</p></div>
     </section>
   </main>`;
   hydrateIcons(root);

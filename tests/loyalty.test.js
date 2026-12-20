@@ -235,3 +235,21 @@ test("leaderboard and public stats come from the index", async () => {
   const s = await api(env, "GET", "/api/public/stats");
   assert.equal(s.body.members, 1);
 });
+
+test("scheduled reindex finds every legacy member, skips side keys and keeps public stats accurate", async () => {
+  const env = makeEnv();
+  for (let i = 0; i < 95; i++) {
+    const id = String(100000000000000000n + BigInt(i));
+    await env.USERS_KV.put(`user:${id}`, JSON.stringify({ discordId: id, discordUsername: `u${i}`, fullName: `Member ${i}`, points: 10 }));
+  }
+  await env.USERS_KV.put("user:100000000000000001:redemptions", JSON.stringify([{ id: "x" }]));
+  const { scheduledReindex } = await import("../worker/src/loyalty/members.js");
+  for (let i = 0; i < 5; i++) await scheduledReindex(env);
+  const snapshot = env.USERS_KV.m.get("index:members");
+  for (let i = 0; i < 3; i++) await scheduledReindex(env);
+  assert.equal(env.USERS_KV.m.get("index:members"), snapshot, "unchanged members must not rewrite the index");
+  const { body } = await api(env, "GET", "/api/public/stats");
+  assert.equal(body.members, 95);
+  assert.equal(body.pointsEarned, 950);
+  assert.equal(typeof body.awardsPerDay, "number");
+});
