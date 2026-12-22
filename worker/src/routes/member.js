@@ -1,6 +1,6 @@
 import { HttpError, json, readJson, clean } from "../lib/http.js";
 import { dayKey } from "../lib/time.js";
-import { TIERS, activeEvent } from "../loyalty/config.js";
+import { TIERS, activeEvent, loadConfig } from "../loyalty/config.js";
 import { getTodaysAwards } from "../loyalty/awards.js";
 import { checkIn, publicMember, saveMember, readIndex, leaderboard, indexRows, BADGES } from "../loyalty/members.js";
 import { createAccount, deleteAccount, notifyEarn, redeem } from "../loyalty/service.js";
@@ -102,5 +102,6 @@ export async function publicStats(env) {
   const tiers = Object.fromEntries(TIERS.map((t) => [t.id, 0]));
   let points = 0;
   for (const r of rows) { tiers[r.tier] += 1; points += r.lifetime; }
-  return json({ members: rows.length, pointsEarned: points, tiers }, 200, { "Cache-Control": "public, max-age=120" });
+  const cfg = await loadConfig(env);
+  return json({ members: rows.length, pointsEarned: points, tiers, awardsPerDay: cfg.awards.perDay }, 200, { "Cache-Control": "public, max-age=120" });
 }

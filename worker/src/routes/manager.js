@@ -51,6 +51,13 @@ export async function members(ctx, url) {
   return json({ total: rows.length, members: rows.slice(0, 60) });
 }
 
+/** A plain backup of every indexed member (no tokens or secrets), for managers to download. */
+export async function exportMembers(ctx) {
+  const rows = indexRows(await readIndex(ctx.env)).map(({ id, name, username, cirkleId, roblox, points, lifetime, tier, suspended }) => ({ discordId: id, name, discordUsername: username || "", cirkleId: cirkleId || "", roblox: roblox || "", points, lifetime, tier, suspended }));
+  await audit(ctx.env, ctx, "Member list exported", `${rows.length} members`);
+  return json({ exportedAt: new Date().toISOString(), count: rows.length, members: rows });
+}
+
 export async function reindex(ctx, url) {
   const out = await rebuildIndexPage(ctx.env, url.searchParams.get("cursor") || "");
   if (out.done) await audit(ctx.env, ctx, "Member index rebuilt", `${out.count} members`);

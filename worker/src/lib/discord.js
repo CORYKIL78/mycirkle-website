@@ -1,6 +1,6 @@
 import { b64uEncode } from "./crypto.js";
 
-export const COLOURS = { brand: 0x6a56f5, gold: 0xffb547, ok: 0x12a37f, warn: 0xf59e0b, danger: 0xd63e55 };
+export const COLOURS = { brand: 0x3b6fe0, gold: 0xd9a441, ok: 0x3ea86f, warn: 0xf59e0b, danger: 0xd63e55 };
 const API = "https://discord.com/api/v10";
 
 const hex = (s) => Uint8Array.from(s.match(/.{1,2}/g).map((b) => parseInt(b, 16)));

@@ -159,3 +159,18 @@ table.t { width: 100%; border-collapse: collapse; font-size: 14px; }
 .wordmark i { font-style: normal; font-weight: 400; }
 .spin { width: 18px; height: 18px; border-radius: 50%; border: 2.5px solid currentColor; border-right-color: transparent; animation: spin .7s linear infinite; display: inline-block; }
 @keyframes spin { to { transform: rotate(360deg); } }
+
+/* minimal pass: flat, quiet, one accent */
+.btn-primary { box-shadow: none; }
+.avatar { background: var(--acc); }
+.scrim { background: rgba(16, 20, 18, .45); }
+.card { box-shadow: none; }
+.wordmark { font-weight: 600; font-size: 19px; }
+.wordmark i { color: var(--muted); }
+.avatar { color: var(--acc-ink); }
+
+/* Cirkle Development monogram */
+.cdmark { display: inline-block; flex: none; width: var(--s, 30px); height: var(--s, 30px); background: currentColor; color: var(--ink); -webkit-mask: url(/assets/logo/cd-mark.png) center / contain no-repeat; mask: url(/assets/logo/cd-mark.png) center / contain no-repeat; }
+h1, h2, h3, .bal, .streak-num, .stat .v, .top h1 { font-family: var(--font-head); }
+.wordmark { gap: 9px; }
+.wordmark i { color: var(--faint); }

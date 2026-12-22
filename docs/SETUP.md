@@ -35,3 +35,15 @@ Sign in at `/manager/` with an owner CirkleID, then press **Rebuild member list*
 
 ## 6. Clean up old secrets
 The V1 repo exposed an admin password and Cloudflare admin secrets in its history. Rotate them anywhere they are still used.
+
+## Keeping existing MyCirkle accounts
+
+V2 uses the same two KV namespaces as V1 (the ids in `wrangler.toml` are unchanged), so every existing account stays where it is. Old records are read as they are and upgraded the first time each member signs in or earns points. Nothing is deleted.
+
+The member list and the public statistics are built from an index. Because V1 had no index, it has to be filled once:
+
+1. Run `npx wrangler deploy`. The worker now has a cron trigger (every 10 minutes) that adds up to 40 members per run to the index, so the list completes by itself. Opening the manager dashboard and pressing "Rebuild member list" does the same thing faster.
+2. Run `npm run backup` on a computer where you are signed in to Cloudflare (`npx wrangler login`). It saves every member record to `mycirkle-members-DATE.json`. The file holds personal data, so keep it private. It is ignored by git.
+3. Managers can also download a lighter export (names, ids, points, tier) from `GET /api/manager/export`.
+
+The landing page statistics (members, points earned) come only from the index. If the index is empty or the worker cannot be reached, the statistics strip is hidden rather than showing a guess.

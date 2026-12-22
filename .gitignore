@@ -8,3 +8,4 @@ node_modules/
 secrets.json
 credentials.json
 .DS_Store
+mycirkle-members-*.json

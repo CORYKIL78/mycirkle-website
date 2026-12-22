@@ -61,7 +61,7 @@ const I = {
 export function icon(name, cls = "") {
   const d = I[name] || I.info;
   const paths = d.p.map((x) => `<path d="${x}"/>`).join("");
-  const dot = d.d ? `<circle class="dot" cx="${d.d[0]}" cy="${d.d[1]}" r="1.7"/>` : "";
+  const dot = "";
   return `<svg class="ic ${cls}" viewBox="0 0 24 24" aria-hidden="true">${paths}${dot}</svg>`;
 }
 

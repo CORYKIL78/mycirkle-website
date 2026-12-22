@@ -55,7 +55,7 @@ export function normalise(raw) {
   m.msgDay = m.msgDay || null;
   m.msgToday = Math.trunc(Number(m.msgToday) || 0);
   m.msgCarry = Math.trunc(Number(m.msgCarry) || 0);
-  m.memberSince = m.memberSince || new Date().toISOString();
+  m.memberSince = m.memberSince || m.createdAt || m.registeredAt || m.joinedAt || m.accountCreated || new Date().toISOString();
   m.accountNumber = m.accountNumber || `MC-${randomCode(4)}-${randomCode(4)}`;
   return m;
 }
@@ -114,16 +114,33 @@ export async function removeFromIndex(env, discordId) {
   if (doc.rows[discordId]) { delete doc.rows[discordId]; await env.USERS_KV.put(INDEX_KEY, JSON.stringify(doc)); }
 }
 
-/** Rebuild up to `limit` rows per call (KV subrequests are capped), returning a cursor to continue. */
+/** Rebuild up to `limit` rows per call (KV subrequests are capped), returning a cursor to continue.
+ *  Only keys shaped user:{discordId} are read, so V1 side keys such as redemption lists are skipped. */
 export async function rebuildIndexPage(env, cursor, limit = 40) {
   const page = await env.USERS_KV.list({ prefix: "user:", cursor: cursor || undefined, limit });
   const doc = await readIndex(env);
+  let changed = false;
   for (const k of page.keys) {
-    const m = await getMember(env, k.name.slice(5));
-    if (m) doc.rows[m.discordId] = rowOf(m);
+    const id = k.name.slice(5);
+    if (!/^\d{5,25}$/.test(id)) continue;
+    const m = await getMember(env, id);
+    if (!m) continue;
+    const row = rowOf(m);
+    const old = doc.rows[id];
+    // r[7] is a refresh stamp, so compare everything else to avoid pointless writes on the free plan
+    if (!old || old.some((v, i) => i !== 7 && v !== row[i])) { doc.rows[id] = row; changed = true; }
   }
-  await env.USERS_KV.put(INDEX_KEY, JSON.stringify(doc));
+  if (changed) await env.USERS_KV.put(INDEX_KEY, JSON.stringify(doc));
   return { done: page.list_complete, cursor: page.list_complete ? null : page.cursor, count: Object.keys(doc.rows).length };
+}
+
+/** Called on a timer so the member list and the public statistics stay complete without anyone pressing a button. */
+export async function scheduledReindex(env) {
+  const cur = await env.USERS_KV.get("index:cursor");
+  const out = await rebuildIndexPage(env, cur || "", 40);
+  if (out.done) await env.USERS_KV.delete("index:cursor");
+  else await env.USERS_KV.put("index:cursor", out.cursor);
+  return out;
 }
 
 export function indexRows(doc) {

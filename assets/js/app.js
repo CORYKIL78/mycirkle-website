@@ -162,7 +162,7 @@ const VIEWS = {
         <div class="lcard" data-tier="${a.tier.id}">
           <div class="row"><span class="tier">${ic("star", "ic-sm")} ${esc(a.tier.name)}</span><span class="no">${a.multiplier > 1 ? `x${a.multiplier} boost` : ""}</span></div>
           <div><div class="bal-l">Points</div><div class="bal" id="bal" data-from="0">${fmt(a.points)}</div></div>
-          <div class="foot"><div><div class="nm">${esc(a.displayName)}</div><div class="no">${esc(a.accountNumber)}</div></div>${cardCode(a.accountNumber)}</div>
+          <div class="foot"><div><div class="nm">${esc(a.displayName)}</div><div class="no">${esc(a.accountNumber)}</div></div></div>
         </div>
         <div class="card checkin">
           <div class="row between"><div><div class="label">Daily streak</div><div class="streak-num">${ic("flame")}${a.streak}<span class="muted" style="font-size:15px;font-weight:600">day${a.streak === 1 ? "" : "s"}</span></div></div>
@@ -390,7 +390,7 @@ function confetti() {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const box = document.createElement("div");
   box.className = "confetti";
-  const colours = ["#6a56f5", "#9a8bff", "#ffb547", "#12a37f", "#f0eeff"];
+  const colours = ["#3b6fe0", "#5583ee", "#b8863b", "#c9a24a", "#e7e5df"];
   for (let i = 0; i < 46; i++) {
     const p = document.createElement("i");
     p.style.left = `${Math.random() * 100}%`;
