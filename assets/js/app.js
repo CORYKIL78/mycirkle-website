@@ -2,6 +2,7 @@ import { api, getToken, setToken, ApiError } from "./api.js";
 import { signOut } from "./auth.js";
 import { CIRKLEID_URL, LINKS } from "./config.js";
 import { mountAuthShell } from "./shell.js";
+import { unbox } from "./unbox.js";
 import { $, $$, esc, fmt, ic, hydrateIcons, avatar, ago, dateLong, toast, modal, confirmBox, busy, countUp, copy, cardCode, initTheme, toggleTheme, isDark, wordmark } from "./ui.js";
 
 initTheme();
@@ -269,15 +270,16 @@ const VIEWS = {
       $$("[data-redeem]", m).forEach((b) => b.addEventListener("click", async () => {
         const r = S.rewards.find((x) => x.id === b.dataset.redeem);
         if (S.account.points < r.cost) return toast(`You need ${fmt(r.cost - S.account.points)} more points.`, "err");
-        if (!(await confirmBox({ title: `Redeem ${r.name}?`, body: `This spends ${fmt(r.cost)} points. You will get a code to show staff.`, confirm: "Redeem" }))) return;
-        await busy(b, async () => {
-          const out = await api("/api/redeem", { method: "POST", body: { rewardId: r.id } });
-          S.account = out.account;
-          S.rewards = (await api("/api/me")).rewards;
-          confetti();
-          const dlg = modal(`<div style="text-align:center"><span class="big" style="width:56px;height:56px;border-radius:18px;background:var(--ok-bg);color:var(--ok);display:inline-grid;place-items:center">${ic("check", "ic-lg")}</span><h2 style="margin-top:14px">${esc(out.reward)} is yours</h2><p class="muted">Show this code to staff to collect it.</p></div><div class="code-box"><code>${esc(out.code)}</code><button class="btn btn-soft btn-sm" id="cc">${ic("copy", "ic-sm")} Copy</button></div><div class="actions"><button class="btn btn-primary" data-close>Done</button></div>`);
-          $("#cc", dlg.el).addEventListener("click", () => copy(out.code));
-          renderShell(); route();
+        unbox({
+          reward: r,
+          spend: async () => {
+            const out = await api("/api/redeem", { method: "POST", body: { rewardId: r.id } });
+            S.account = out.account;
+            S.rewards = (await api("/api/me")).rewards;
+            return { code: out.code };
+          },
+          party: confetti,
+          done: () => { renderShell(); route(); }
         });
       }));
       $$("[data-copy]", m).forEach((b) => b.addEventListener("click", () => copy(b.dataset.copy)));
