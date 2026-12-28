@@ -32,7 +32,7 @@ export function mountAuthShell(root, { variant = "member", title, text, points =
     </section>
   </main>`;
   hydrateIcons(root);
-  root.querySelector("#themeBtn").addEventListener("click", (e) => { const d = toggleTheme() === "dark"; e.currentTarget.innerHTML = ic(d ? "sun" : "moon"); });
+  root.querySelector("#themeBtn").addEventListener("click", (e) => { const d = toggleTheme() === "dark"; e.currentTarget.innerHTML = ic(d ? "sun" : "moon"); hydrateIcons(e.currentTarget); });
   return {
     form: root.querySelector("#authForm"),
     loading(on, text) { root.querySelector("#auth").classList.toggle("is-loading", on); if (text) root.querySelector("#loaderText").textContent = text; }

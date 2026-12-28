@@ -1,7 +1,7 @@
 import { api, getToken, setToken } from "./api.js";
 import { beginSignIn, signOut } from "./auth.js";
 import { mountAuthShell } from "./shell.js";
-import { $, $$, esc, fmt, ic, hydrateIcons, avatar, ago, toast, modal, drawer, confirmBox, busy, initTheme, toggleTheme, isDark, wordmark } from "./ui.js";
+import { $, $$, esc, fmt, ic, hydrateIcons, avatar, ago, toast, modal, drawer, confirmBox, busy, topBar, wireTopBar, initTheme, toggleTheme, isDark, wordmark } from "./ui.js";
 
 initTheme();
 const root = $("#app");
@@ -40,24 +40,15 @@ async function boot() {
 /* ------------------------------------------------------------------ shell */
 
 function renderShell() {
-  root.innerHTML = `
-  <div class="shell">
-    <aside class="side" id="side">
-      <a href="/manager/">${wordmark()}<span class="badge" style="margin:6px 0 0 8px">Manager</span></a>
-      <nav class="nav">${NAV.map(([id, l, i]) => `<a href="#/${id}" data-view="${id}">${ic(i)}<span>${l}</span>${id === "claims" ? `<span class="count" id="claimCount" hidden></span>` : ""}</a>`).join("")}
-        <div class="nav-label">Member side</div><a href="/app/">${ic("home")}<span>Member dashboard</span></a></nav>
-      <div class="side-foot">
-        <div class="me-chip">${avatar(ME.identity.name, ME.identity.avatarUrl)}<div style="min-width:0"><b>${esc(ME.identity.name || "Manager")}</b><span>${ME.isOwner ? "Owner" : "Manager"}</span></div></div>
-        <button class="btn btn-ghost btn-sm" id="themeBtn">${ic(isDark() ? "sun" : "moon", "ic-sm")} Theme</button>
-        <button class="btn btn-ghost btn-sm" id="outBtn">${ic("logout", "ic-sm")} Sign out</button>
-      </div>
-    </aside>
-    <div style="min-width:0"><main class="main" id="main"></main></div>
-  </div>
+  root.innerHTML = `${topBar({
+    home: "/manager/", items: NAV, extra: [["/app/", "Member side", "home"]],
+    chip: `<span class="pts-pill staff">${ic("shield", "ic-sm")}<span>${ME.isOwner ? "Owner" : "Manager"}</span></span>`,
+    me: { avatar: avatar(ME.identity.name, ME.identity.avatarUrl), name: ME.identity.name || "Manager" }, role: ME.isOwner ? "Owner" : "Manager"
+  })}
+  <div class="shell"><main class="main" id="main"></main></div>
   <nav class="tabs-bottom">${TABS.map((id) => { const n = NAV.find((x) => x[0] === id); return `<a href="#/${id}" data-view="${id}">${ic(n[2])}<span>${n[1]}</span></a>`; }).join("")}</nav>`;
   hydrateIcons(root);
-  $("#themeBtn").addEventListener("click", () => { toggleTheme(); renderShell(); route(); });
-  $("#outBtn").addEventListener("click", () => signOut("/manager/"));
+  wireTopBar(() => { toggleTheme(); renderShell(); route(); }, () => signOut("/manager/"));
 }
 window.addEventListener("hashchange", () => ME && route());
 

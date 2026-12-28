@@ -118,3 +118,32 @@ export const logoMark = (size = 30, dark = false) =>
   `<span class="cdmark" aria-hidden="true" style="--s:${size}px;${dark ? "color:#fff" : ""}"></span>`;
 
 export const wordmark = (dark = false) => `<span class="wordmark">${logoMark(30, dark)}<span><i>My</i>Cirkle</span></span>`;
+
+
+/** Shop-style top bar: logo left, centred pill menu, round actions right. */
+export function topBar({ home, items, extra = [], chip = "", me, role = "", signOutTo }) {
+  const link = ([id, label, icon]) => `<a href="#/${id}" data-view="${id}">${ic(icon, "ic-sm")}<span>${label}</span></a>`;
+  const menu = [...items.map(link), ...extra.map(([href, label, icon]) => `<a href="${href}">${ic(icon, "ic-sm")}<span>${label}</span></a>`)].join("");
+  return `<header class="topbar"><div class="topbar-in">
+    <a class="brand" href="${home}" aria-label="MyCirkle">${wordmark()}</a>
+    <nav class="pillnav" aria-label="Main">${items.map(([id, label]) => `<a href="#/${id}" data-view="${id}"><span>${label}</span>${id === "claims" ? `<span class="count" id="claimCount" hidden></span>` : ""}</a>`).join("")}${extra.map(([href, label]) => `<a href="${href}" class="pn-extra"><span>${label}</span></a>`).join("")}</nav>
+    <div class="topbar-r">
+      <button class="round-btn" id="themeBtn" aria-label="Switch theme">${ic(isDark() ? "sun" : "moon")}</button>
+      ${chip}
+      <div class="me-wrap"><button class="me-btn" id="meBtn" aria-haspopup="true" aria-expanded="false" aria-label="Account menu">${me.avatar}</button>
+        <div class="me-pop" id="mePop" hidden><div class="me-head"><b>${esc(me.name)}</b><span>${esc(role)}</span></div><div class="me-links">${menu}</div><button class="btn btn-ghost btn-sm btn-block" id="outBtn">${ic("logout", "ic-sm")} Sign out</button></div></div>
+    </div></div></header>`;
+}
+export function wireTopBar(onTheme, onOut) {
+  const pop = document.getElementById("mePop"), btn = document.getElementById("meBtn");
+  const set = (open) => { pop.hidden = !open; btn.setAttribute("aria-expanded", String(open)); };
+  btn.addEventListener("click", (e) => { e.stopPropagation(); set(pop.hidden); });
+  pop.addEventListener("click", (e) => { if (e.target.closest("a")) set(false); });
+  document.addEventListener("click", (e) => { if (!pop.hidden && !e.target.closest(".me-wrap")) set(false); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") set(false); });
+  document.getElementById("themeBtn").addEventListener("click", onTheme);
+  document.getElementById("outBtn").addEventListener("click", onOut);
+  const bar = document.querySelector(".topbar");
+  const sc = () => bar.classList.toggle("scrolled", scrollY > 8);
+  addEventListener("scroll", sc, { passive: true }); sc();
+}
