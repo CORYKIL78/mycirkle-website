@@ -5,7 +5,7 @@ import { wordmark, initTheme, toggleTheme, isDark, fmt, countUp, esc } from "./u
 initTheme();
 document.getElementById("wm").innerHTML = wordmark();
 const tb = document.getElementById("themeBtn");
-const paintTheme = () => (tb.innerHTML = icon(isDark() ? "sun" : "moon"));
+const paintTheme = () => { tb.innerHTML = icon(isDark() ? "sun" : "moon"); hydrateIcons(tb); };
 paintTheme();
 tb.addEventListener("click", () => { toggleTheme(); paintTheme(); });
 document.getElementById("yr").textContent = new Date().getFullYear();

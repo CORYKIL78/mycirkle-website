@@ -2,7 +2,7 @@ import { api, getToken, setToken, ApiError } from "./api.js";
 import { signOut } from "./auth.js";
 import { CIRKLEID_URL, LINKS } from "./config.js";
 import { mountAuthShell } from "./shell.js";
-import { $, $$, esc, fmt, ic, hydrateIcons, avatar, ago, dateLong, toast, modal, confirmBox, busy, countUp, copy, cardCode, initTheme, toggleTheme, isDark, wordmark } from "./ui.js";
+import { $, $$, esc, fmt, ic, hydrateIcons, avatar, ago, dateLong, toast, modal, confirmBox, busy, topBar, wireTopBar, countUp, copy, cardCode, initTheme, toggleTheme, isDark, wordmark } from "./ui.js";
 
 initTheme();
 const root = $("#app");
@@ -79,26 +79,15 @@ function renderOnboarding() {
 
 function renderShell() {
   const a = S.account;
-  root.innerHTML = `
-  <div class="shell">
-    <aside class="side" id="side">
-      <a href="/" aria-label="MyCirkle home">${wordmark()}</a>
-      <nav class="nav" aria-label="Main">
-        ${NAV.map(([id, label, i]) => `<a href="#/${id}" data-view="${id}">${ic(i)}<span>${label}</span></a>`).join("")}
-        ${S.isManager ? `<div class="nav-label">Staff</div><a href="/manager/">${ic("shield")}<span>Manager dashboard</span></a>` : ""}
-      </nav>
-      <div class="side-foot">
-        <div class="me-chip">${avatar(a.displayName, a.avatarUrl)}<div class="grow" style="min-width:0"><b>${esc(a.displayName)}</b><span>${esc(a.tier.name)} · ${fmt(a.points)} pts</span></div></div>
-        <button class="btn btn-ghost btn-sm" id="themeBtn">${ic(isDark() ? "sun" : "moon", "ic-sm")} Theme</button>
-        <button class="btn btn-ghost btn-sm" id="outBtn">${ic("logout", "ic-sm")} Sign out</button>
-      </div>
-    </aside>
-    <div style="min-width:0"><main class="main" id="main"></main></div>
-  </div>
+  root.innerHTML = `${topBar({
+    home: "/", items: NAV, extra: S.isManager ? [["/manager/", "Staff", "shield"]] : [],
+    chip: `<a class="pts-pill" href="#/rewards" aria-label="Your points">${ic("sparkle", "ic-sm")}<b class="num">${fmt(a.points)}</b><span>pts</span></a>`,
+    me: { avatar: avatar(a.displayName, a.avatarUrl), name: a.displayName }, role: `${a.tier.name} member`
+  })}
+  <div class="shell"><main class="main" id="main"></main></div>
   <nav class="tabs-bottom" aria-label="Main">${TABS.map((id) => { const n = NAV.find((x) => x[0] === id); return `<a href="#/${id}" data-view="${id}">${ic(n[2])}<span>${n[1]}</span></a>`; }).join("")}</nav>`;
   hydrateIcons(root);
-  $("#themeBtn").addEventListener("click", () => { toggleTheme(); renderShell(); route(); });
-  $("#outBtn").addEventListener("click", () => signOut("/"));
+  wireTopBar(() => { toggleTheme(); renderShell(); route(); }, () => signOut("/"));
 }
 
 window.addEventListener("hashchange", () => S?.hasAccount && route());

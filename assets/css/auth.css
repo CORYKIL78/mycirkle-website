@@ -1,8 +1,8 @@
 /* Sign-in screens. Same family as CirkleID: an info panel on the left, a frosted card floating over drifting circles on the right. */
 .auth { --a-bg: var(--bg); --a-card: color-mix(in srgb, var(--card) 78%, transparent); --a-ink: var(--ink); --a-muted: var(--muted); --a-field: var(--field); --a-line: var(--line); min-height: 100dvh; display: flex; position: relative; overflow: hidden; background: var(--a-bg); color: var(--a-ink); }
-.auth-manager { --a-bg: #0e0c1f; --a-card: rgba(23, 20, 46, .74); --a-ink: #f0eeff; --a-muted: #a9a5cc; --a-field: #0e0c1f; --a-line: #2a2650; --ink: #f0eeff; --muted: #a9a5cc; --line: #2a2650; --card: #17142e; --field: #0e0c1f; --soft: #1d1a3a; --acc: #8272ff; --acc-deep: #6a56f5; }
+.auth-manager { --a-bg: #080c14; --a-card: rgba(15, 21, 34, .78); --a-ink: #f2f5fa; --a-muted: #a3adbd; --a-field: #080c14; --a-line: #1b2230; --ink: #f2f5fa; --muted: #a3adbd; --line: #1b2230; --card: #17142e; --field: #080c14; --soft: #1d1a3a; --acc: #5583ee; --acc-deep: #3b6fe0; }
 
-.auth-left { width: min(44%, 560px); flex: none; position: relative; color: #fff; background: radial-gradient(120% 90% at 0% 0%, #5b47f0 0%, #2a1f8f 48%, #14122b 100%); padding: 44px 48px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; transition: transform .7s var(--ease), opacity .5s; }
+.auth-left { width: min(44%, 560px); flex: none; position: relative; color: #fff; background: radial-gradient(120% 90% at 0% 0%, #3b6fe0 0%, #1c3a8a 48%, #0c1530 100%); padding: 44px 48px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; transition: transform .7s var(--ease), opacity .5s; }
 .auth-left::before, .auth-left::after { content: ""; position: absolute; border-radius: 50%; border: 2px solid rgba(255, 255, 255, .16); pointer-events: none; }
 .auth-left::before { width: 420px; height: 420px; right: -170px; top: 12%; }
 .auth-left::after { width: 220px; height: 220px; left: -70px; bottom: 8%; border-color: rgba(255, 181, 71, .34); }
@@ -72,3 +72,11 @@
 .auth-form h2 { font-size: 30px; letter-spacing: -.03em; }
 .auth-loader .ring { animation: pulse 1.4s ease-in-out infinite; }
 @keyframes pulse { 50% { transform: scale(.88); opacity: .7; } }
+
+/* pill redesign */
+.auth-left { background: var(--panel); }
+.auth-left::before, .auth-left::after { border-color: rgba(138, 171, 245, .22); }
+.auth-pitch h1 { font-weight: 800; letter-spacing: -.045em; }
+.auth-points .ic { border-radius: 50%; }
+.auth-card, .auth-right > div { border-radius: var(--radius-lg); }
+.auth .btn, .auth-card .btn { border-radius: var(--pill); }

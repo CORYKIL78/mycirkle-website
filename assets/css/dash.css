@@ -31,14 +31,14 @@
 
 /* the loyalty card */
 .hero { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 16px; margin-bottom: 16px; }
-.lcard { position: relative; overflow: hidden; border-radius: 26px; padding: 26px; color: #fff; min-height: 232px; display: flex; flex-direction: column; justify-content: space-between; background: radial-gradient(110% 120% at 0% 0%, #6a56f5 0%, #3a2bc0 52%, #1a1450 100%); box-shadow: 0 30px 60px -34px rgba(60, 40, 200, .8); isolation: isolate; }
+.lcard { position: relative; overflow: hidden; border-radius: 26px; padding: 26px; color: #fff; min-height: 232px; display: flex; flex-direction: column; justify-content: space-between; background: radial-gradient(110% 120% at 0% 0%, #3b6fe0 0%, #2b57c4 52%, #0c1530 100%); box-shadow: 0 30px 60px -34px rgba(60, 40, 200, .8); isolation: isolate; }
 .lcard::before, .lcard::after { content: ""; position: absolute; border-radius: 50%; border: 2px solid rgba(255, 255, 255, .15); z-index: -1; }
 .lcard::before { width: 300px; height: 300px; right: -90px; top: -100px; }
 .lcard::after { width: 150px; height: 150px; right: 60px; bottom: -70px; border-color: rgba(255, 181, 71, .45); }
 .lcard[data-tier="gold"] { background: radial-gradient(110% 120% at 0% 0%, #f3b93d 0%, #b9770e 48%, #3a2406 100%); box-shadow: 0 30px 60px -34px rgba(200, 130, 10, .8); }
-.lcard[data-tier="silver"] { background: radial-gradient(110% 120% at 0% 0%, #aab2cc 0%, #5c6485 52%, #1f2238 100%); }
+.lcard[data-tier="silver"] { background: radial-gradient(110% 120% at 0% 0%, #a3adbd 0%, #6b7587 52%, #141c2d 100%); }
 .lcard[data-tier="platinum"] { background: radial-gradient(110% 120% at 0% 0%, #6fd9e6 0%, #2a7f94 52%, #0d2c38 100%); }
-.lcard[data-tier="diamond"] { background: radial-gradient(110% 120% at 0% 0%, #b6a9ff 0%, #6a56f5 40%, #1a1450 100%); }
+.lcard[data-tier="diamond"] { background: radial-gradient(110% 120% at 0% 0%, #8aabf5 0%, #3b6fe0 40%, #0c1530 100%); }
 .lcard[data-tier="bronze"] { background: radial-gradient(110% 120% at 0% 0%, #d9996a 0%, #8c5731 52%, #2a1708 100%); }
 .lcard .row { align-items: flex-start; justify-content: space-between; }
 .lcard .tier { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 99px; background: rgba(255, 255, 255, .16); font-weight: 700; font-size: 13px; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
@@ -142,3 +142,21 @@
 .lcard, .lcard[data-tier] { box-shadow: none; background: var(--panel); }
 .avatar { color: var(--acc-ink); }
 .me-chip .avatar, .board-row .avatar, .item .avatar { color: var(--acc-ink); }
+
+/* ------------------------------------------------------------ pill redesign */
+.shell { display: block; }
+.side { display: none; }
+.main { padding-top: 34px; max-width: 1240px; }
+.top h1 { font-size: clamp(30px, 4vw, 44px); font-weight: 800; letter-spacing: -.04em; }
+.lcard { border-radius: var(--radius-lg); padding: 28px; }
+.reward, .award, .tile, .stat, .card { border-radius: var(--radius); }
+.banner { border-radius: var(--radius-sm); }
+.banner, .me-chip { border-radius: var(--pill); padding-inline: 20px; }
+.week i { border-radius: 50%; }
+.tabs-bottom a.on { color: var(--bg); background: var(--ink); }
+.tabs-bottom a.on .ic { color: var(--bg); }
+@media (max-width: 900px) {
+  .main { padding-top: 22px; padding-bottom: 120px; }
+  .tabs-bottom { left: 14px; right: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); padding: 6px; border: 1px solid var(--line); border-radius: var(--pill); background: color-mix(in srgb, var(--card) 86%, transparent); box-shadow: var(--shadow); gap: 2px; }
+  .tabs-bottom a { border-radius: var(--pill); padding: 8px 0 7px; }
+}
